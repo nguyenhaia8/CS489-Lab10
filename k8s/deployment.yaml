@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloworlddocker
+  labels:
+    app: helloworlddocker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helloworlddocker
+  template:
+    metadata:
+      labels:
+        app: helloworlddocker
+    spec:
+      containers:
+        - name: app
+          image: nguyenhaia88/lab10-app:1.0
+          imagePullPolicy: IfNotPresent
